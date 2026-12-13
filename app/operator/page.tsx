@@ -215,23 +215,22 @@ function normalizeReview(docId: string, data: DocumentData, sourceCollection = "
 }
 
 export default function OperatorPage() {
+  const firebaseReady = isFirebaseConfigured && Boolean(auth);
   const [operatorId, setOperatorId] = useState<string | null>(null);
   const [operatorProfile, setOperatorProfile] = useState<OperatorProfile | null>(null);
   const [bookings, setBookings] = useState<BookingRecord[]>([]);
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [alerts, setAlerts] = useState<AlertRecord[]>([]);
   const [reviews, setReviews] = useState<ReviewRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(firebaseReady);
+  const [error, setError] = useState<string | null>(
+    firebaseReady
+      ? null
+      : "Firebase is not configured for this environment. Add the NEXT_PUBLIC_FIREBASE_* variables to enable the operator workspace."
+  );
 
   useEffect(() => {
-    if (!isFirebaseConfigured || !auth) {
-      setLoading(false);
-      setError(
-        "Firebase is not configured for this environment. Add the NEXT_PUBLIC_FIREBASE_* variables to enable the operator workspace."
-      );
-      return;
-    }
+    if (!firebaseReady || !auth) return;
 
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (!user) {
@@ -252,7 +251,7 @@ export default function OperatorPage() {
     });
 
     return () => unsubscribe();
-  }, []);
+  }, [firebaseReady]);
 
   useEffect(() => {
     if (!isFirebaseConfigured || !db || !operatorId) return;

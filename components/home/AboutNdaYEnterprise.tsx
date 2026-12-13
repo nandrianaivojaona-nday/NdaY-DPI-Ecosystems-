@@ -13,12 +13,12 @@ export default function AboutNdaYEnterprise() {
       content: (
         <>
           <p className="text-[clamp(0.85rem,1.5vw,1.1rem)] text-white/80 mt-2 leading-relaxed break-words">
-            NdaY' Enterprise is an innovation and digital transformation enterprise dedicated to designing,
+            NdaY&apos; Enterprise is an innovation and digital transformation enterprise dedicated to designing,
             building and evolving Digital Public Infrastructure (DPI) ecosystems that place people, communities
             and public value at the heart of digital transformation.
           </p>
           <p className="text-[clamp(0.85rem,1.5vw,1.1rem)] text-white/70 mt-3 leading-relaxed break-words">
-            Rather than creating isolated software applications, NdaY' designs shared digital foundations that
+            Rather than creating isolated software applications, NdaY&apos; designs shared digital foundations that
             enable individuals, communities, governments, businesses, academia and development partners to
             collaborate through trusted, interoperable and sustainable digital ecosystems.
           </p>

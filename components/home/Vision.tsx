@@ -41,10 +41,10 @@ export default function Vision() {
       <div className="rounded-3xl border border-white/10 bg-white/5 p-10 backdrop-blur-xl">
         <h3 className="text-3xl font-bold text-white">Our Vision</h3>
         <p className="mt-8 text-xl leading-10 text-white">
-          NdaY' is built upon a simple but ambitious vision:
+          NdaY&apos; is built upon a simple but ambitious vision:
         </p>
         <p className="mt-6 text-3xl font-semibold text-cyan-300">
-          "A world where connected people enjoy a high quality standard of living."
+          &quot;A world where connected people enjoy a high quality standard of living.&quot;
         </p>
         <p className="mt-8 text-lg leading-9 text-white/75">
           We believe that digital transformation reaches its full potential
@@ -69,7 +69,7 @@ export default function Vision() {
       <div className="rounded-3xl border border-white/10 bg-white/5 p-10 backdrop-blur-xl">
         <h3 className="text-3xl font-bold text-white">Our Strategic Commitment</h3>
         <p className="mt-8 text-lg leading-9 text-white/75">
-          NdaY' is committed to equipping every Commune with interoperable
+          NdaY&apos; is committed to equipping every Commune with interoperable
           Digital Public Infrastructure, territorial intelligence and
           collaborative engineering methods that transform local
           challenges into sustainable opportunities.
@@ -109,7 +109,7 @@ export default function Vision() {
           resources, knowledge and economic potential.
         </p>
         <p className="mt-8 text-lg leading-9 text-white/80">
-          NdaY' provides the Digital Public Infrastructure Ecosystem that
+          NdaY&apos; provides the Digital Public Infrastructure Ecosystem that
           enables every territory to understand itself, connect its
           stakeholders, strengthen existing economic activities and
           continuously discover new opportunities for sustainable

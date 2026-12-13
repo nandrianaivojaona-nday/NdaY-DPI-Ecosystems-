@@ -1,4 +1,8 @@
 // data/ecosystems.ts
+export type DpiStatus = "online" | "coming" | "offline" | "foundation" | "planned" | "unspecified";
+
+export type DpiLayer = "foundation" | "territorial-governance" | "sectoral" | "cross-cutting" | "internal-workspace";
+
 export interface Dpi {
   id: string;
   name: string;
@@ -7,10 +11,10 @@ export interface Dpi {
   description: string;
   learnMore: string;      // internal documentation path
   url: string | null;     // operational platform URL (null if not available)
-  status: "online" | "coming" | "offline" | "foundation";
+  status: DpiStatus;
   color?: string;
-  flyer: string;
-  logo: string;
+  flyer?: string;
+  logo?: string;
   angle?: number;
   isFoundation?: boolean;
   modules?: string[];
@@ -18,9 +22,27 @@ export interface Dpi {
   interoperability?: string;
   maturity?: string;
   evolutionSteps?: string[];
-  isCore?: boolean;
-  layer: "foundation" | "territorial-governance" | "sectoral" | "intelligence" | "innovation";
+  layer: DpiLayer;
+  isListed?: boolean;
+  relatedIds?: string[];
 }
+
+export const dpiStatusLabels: Record<DpiStatus, string> = {
+  online: "Online",
+  coming: "Coming",
+  offline: "Offline",
+  foundation: "Foundation",
+  planned: "Planned",
+  unspecified: "Not specified",
+};
+
+export const dpiLayerLabels: Record<DpiLayer, string> = {
+  foundation: "Foundation",
+  "territorial-governance": "Territorial Governance",
+  sectoral: "Sectoral DPIs",
+  "cross-cutting": "Cross-cutting DPIs",
+  "internal-workspace": "Internal Enterprise Workspace",
+};
 
 export const ecosystems: Dpi[] = [
   {
@@ -38,6 +60,7 @@ export const ecosystems: Dpi[] = [
     isFoundation: true,
     angle: 90,
     layer: "foundation",
+    relatedIds: ["fokontany", "bentanana", "fako", "tantsaha", "tsidika", "hety", "lanona", "radoko"],
   },
   {
     id: "fokontany",
@@ -51,9 +74,9 @@ export const ecosystems: Dpi[] = [
     color: "#fb923c",
     flyer: "/assets/flyers/nday-fokontany-flyer.png",
     logo: "/assets/logo/NdaY'Logo.png",
-    isFoundation: true,
     angle: 180,
     layer: "territorial-governance",
+    relatedIds: ["fiiziana", "bentanana"],
   },
   {
     id: "bentanana",
@@ -67,10 +90,9 @@ export const ecosystems: Dpi[] = [
     color: "#a78bfa",
     flyer: "/assets/flyers/nday-ben-tanana-flyer.png",
     logo: "/assets/logo/NdaY'Logo.png",
-    isFoundation: true,
-    isCore: true,
     angle: 270,
     layer: "territorial-governance",
+    relatedIds: ["fiiziana", "fokontany", "fako", "tantsaha", "tsidika", "hety", "lanona", "radoko"],
 
   },
   {
@@ -92,6 +114,7 @@ export const ecosystems: Dpi[] = [
     maturity: "Live (MVP)",
     evolutionSteps: ["Waste Collection", "Waste Management", "Circular Economy", "Communal Waste Intelligence", "National Environmental DPI"],
     layer: "sectoral",
+    relatedIds: ["bentanana"],
   },
   
   {
@@ -113,6 +136,7 @@ export const ecosystems: Dpi[] = [
     maturity: "In development",
     evolutionSteps: ["Farmer Registry", "SecureFarm", "Agricultural Ecosystem Atlas", "Food Systems Intelligence", "Agricultural DPI"],
     layer: "sectoral",
+    relatedIds: ["bentanana"],
   },
   {
     id: "tsidika",
@@ -133,6 +157,7 @@ export const ecosystems: Dpi[] = [
     maturity: "In development",
     evolutionSteps: ["Cultural Discovery", "Smart Tourism", "Heritage Preservation", "Cultural Intelligence", "Tourism DPI"],
     layer: "sectoral",
+    relatedIds: ["bentanana"],
   },
   {
     id: "radoko",
@@ -153,6 +178,7 @@ export const ecosystems: Dpi[] = [
     maturity: "Offline (planned)",
     evolutionSteps: ["Child Health", "Community Care", "Health Intelligence", "Public Health DPI"],
     layer: "sectoral",
+    relatedIds: ["bentanana"],
   },
   {
     id: "hety",
@@ -173,6 +199,43 @@ export const ecosystems: Dpi[] = [
     maturity: "Offline (planned)",
     evolutionSteps: ["Service Discovery", "Skills & Certification", "Creative Economy", "Local Intelligence", "Services DPI"],
     layer: "sectoral",
+    relatedIds: ["bentanana"],
+  },
+  {
+    id: "lanona",
+    name: "NdaY'Lanona",
+    icon: "◌",
+    image: "/assets/logo/NdaY'Logo.png",
+    description: "Event Operating System built on the NdaY' ecosystem.",
+    learnMore: "/ecosystem/lanona",
+    url: null,
+    status: "coming",
+    color: "#60a5fa",
+    logo: "/assets/logo/NdaY'Logo.png",
+    layer: "sectoral",
+    relatedIds: ["bentanana"],
+  },
+  {
+    id: "living-labs",
+    name: "Living Labs",
+    icon: "🧪",
+    description: "Cross-cutting DPI named in the DPIAR stack.",
+    learnMore: "/living-labs",
+    url: null,
+    status: "unspecified",
+    flyer: "/assets/flyers/nday-livinglabs-flyer.png",
+    layer: "cross-cutting",
+  },
+  {
+    id: "atlas",
+    name: "Territorial Atlas",
+    icon: "🗺️",
+    description: "Cross-cutting DPI named in the DPIAR stack.",
+    learnMore: "/atlas",
+    url: null,
+    status: "unspecified",
+    flyer: "/assets/flyers/nday-atlas-flyer.png",
+    layer: "cross-cutting",
   },
   {
     id: "internal",
@@ -181,7 +244,7 @@ export const ecosystems: Dpi[] = [
     description: "Institutional operating workspace for NdaY' Enterprise.",
     learnMore: "/ecosystem/internal",
     url: null,
-    status: "coming",
+    status: "planned",
     color: "#94a3b8",
     flyer: "/assets/flyers/nday-internal-flyer.png",
     logo: "/assets/logo/NdaY'Logo.png",
@@ -191,7 +254,7 @@ export const ecosystems: Dpi[] = [
     interoperability: "Connects internal governance and operations with shared notifications, transactions, audit and actor digital spaces.",
     maturity: "Planned",
     evolutionSteps: ["Internal Coordination", "Operational Reporting", "Governance Workflows", "Enterprise Resource Planning", "Institutional Intelligence"],
-    isCore: true,
-    layer: "innovation",
+    layer: "internal-workspace",
+    isListed: false,
   },
 ];

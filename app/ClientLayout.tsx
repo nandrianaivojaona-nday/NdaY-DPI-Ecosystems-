@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import {
@@ -51,10 +52,12 @@ export default function ClientLayout({
 }: {
   children: ReactNode;
 }) {
+  const pathname = usePathname();
   const headerRef = useRef<HTMLElement | null>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openMenuPath, setOpenMenuPath] = useState<string | null>(null);
+  const menuOpen = openMenuPath === pathname;
 
   // Handle scroll for shrinking header
   useEffect(() => {
@@ -70,7 +73,7 @@ export default function ClientLayout({
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") setOpenMenuPath(null);
     };
     window.addEventListener("keydown", onKey);
     const previous = document.body.style.overflow;
@@ -100,10 +103,9 @@ export default function ClientLayout({
     <div className="relative min-h-screen isolate">
       {/* GLOBAL BACKGROUND */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-slate-950">
-        <img
-          src="/assets/background/nday-digital-infrastructure.png"
-          className="h-full w-full object-cover opacity-15"
-          alt=""
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-15"
+          style={{ backgroundImage: "url('/assets/background/nday-digital-infrastructure.png')" }}
         />
         <div className="absolute inset-0 bg-slate-950/88" />
       </div>
@@ -120,11 +122,15 @@ export default function ClientLayout({
         >
           {/* LOGO */}
           <Link href="/" className="site-logo shrink-0">
-            <img
+            <Image
               src="/assets/logo/NdaY'Logo.png"
-              alt="NdaY' Logo"
-              className={`drop-shadow-sm transition-all duration-300 ${isScrolled ? "w-27.5" : "w-32"
-                }`}
+              alt="NdaY' logo"
+              width={128}
+              height={128}
+              priority
+              className={`h-14 w-14 drop-shadow-sm transition-all duration-300 sm:h-16 sm:w-16 lg:h-20 lg:w-20 ${
+                isScrolled ? "lg:h-16 lg:w-16" : ""
+              }`}
             />
           </Link>
 
@@ -168,7 +174,7 @@ export default function ClientLayout({
           {/* MOBILE MENU BUTTON */}
           <button
             type="button"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => setOpenMenuPath((openPath) => openPath === pathname ? null : pathname)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -190,7 +196,7 @@ export default function ClientLayout({
                 <li key={item.href}>
                   <NavLink
                     href={item.href}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={() => setOpenMenuPath(null)}
                     className="block px-4 py-3 text-base"
                   >
                     {item.label}
@@ -200,7 +206,7 @@ export default function ClientLayout({
               <li className="pt-2">
                 <Link
                   href="/join"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => setOpenMenuPath(null)}
                   className="block rounded-full bg-cyan-500/20 px-4 py-3 text-center text-base font-semibold text-cyan-100 transition hover:bg-cyan-500/30"
                 >
                   Collaborate

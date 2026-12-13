@@ -29,10 +29,13 @@ export default function RootLayout({
                 <NdaYLogo size={42} />
                 <div className="leading-tight">
                   <p className="text-sm font-semibold text-white">
-                    NdaY' Digital Public Infrastructure Ecosystems
+                    NdaY&apos; Digital Public Infrastructure Ecosystems
                   </p>
                   <p className="text-xs text-white/70">
-                    v{version.version} • Build {version.build} • © {new Date().getFullYear()} NdaY' Individual Enterprise
+                    v{version.version} • Build {version.build} • © {new Date().getFullYear()} NdaY&apos; Individual Enterprise
+                  </p>
+                  <p className="mt-1 text-xs text-white/55">
+                    A world where connected people enjoy a high quality standard of living.
                   </p>
                 </div>
               </div>

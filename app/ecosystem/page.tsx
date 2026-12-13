@@ -2,8 +2,8 @@
 import DigitalPublicInfrastructureEcosystems from "@/components/home/DigitalPublicInfrastructureEcosystems";
 
 export const metadata = {
-  title: "DPI Ecosystems V9.2 – NdaY",
-  description: "How NdaY works: an institutional ecosystem, from society and governance to public services, Digital Public Infrastructure and shared platform services.",
+  title: "NdaY' DPI Directory · Architecture 9.2",
+  description: "Explore NdaY' Digital Public Infrastructures, their source-described roles, categories, status labels and documented connections.",
 };
 
 export default function EcosystemPage() {

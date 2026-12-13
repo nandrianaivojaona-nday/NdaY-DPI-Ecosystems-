@@ -11,7 +11,7 @@ export default function AboutPage() {
     >
       <div className="max-w-3xl mx-auto mb-12 text-center">
         <p className="text-white/80 text-lg leading-relaxed">
-          NdaY' Enterprise designs, builds and evolves Digital Public Infrastructure ecosystems that enable governments,
+          NdaY&apos; Enterprise designs, builds and evolves Digital Public Infrastructure ecosystems that enable governments,
           communities, institutions, academia, businesses and development partners to collaborate through trusted,
           interoperable and sustainable digital ecosystems.
         </p>

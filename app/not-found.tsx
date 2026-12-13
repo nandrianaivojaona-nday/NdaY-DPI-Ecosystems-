@@ -20,7 +20,7 @@ export default function NotFound() {
         <div className="glass-card rounded-xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm w-full">
           <p className="text-white/70 text-sm leading-relaxed">
             This Digital Public Infrastructure is under construction.
-            We're building something great – and we'd love to hear from you.
+            We&apos;re building something great – and we&apos;d love to hear from you.
           </p>
         </div>
 
@@ -55,7 +55,7 @@ export default function NotFound() {
             className="glass-card rounded-xl border border-white/10 bg-white/5 p-4 text-center backdrop-blur-sm transition-all hover:bg-white/10 hover:border-cyan-400/30"
           >
             <span className="text-2xl block mb-1">🏛️</span>
-            <span className="text-sm text-white/80 font-medium">Ben'Tanàna</span>
+            <span className="text-sm text-white/80 font-medium">Ben&apos;Tanàna</span>
           </Link>
         </div>
 
@@ -65,7 +65,7 @@ export default function NotFound() {
           <Link href="/contact?subject=Page%20Not%20Found%20-%20Under%20Construction" className="text-cyan-400 hover:underline">
             let us know
           </Link>
-          . We'll prioritize it.
+          . We&apos;ll prioritize it.
         </div>
       </div>
     </Chapter>

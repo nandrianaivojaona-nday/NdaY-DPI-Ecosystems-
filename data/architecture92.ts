@@ -15,10 +15,11 @@ export const invariants = [
 ];
 
 export const layers = [
-  { name: "Foundational services", scope: "NdaY'Fiiziana (identity), NdaY'Fokontany (territory), NdaY'Ben'Tanàna (governance)" },
+  { name: "Foundational identity registry", scope: "NdaY'Fiiziana anchors person, household and institutional identity references" },
+  { name: "Territorial governance", scope: "NdaY'Fokontany maintains local boundaries and household-territory links; NdaY'Ben'Tanàna manages communal governance" },
   { name: "Shared operational services", scope: "Access, consent, entitlement, notifications, transactions, audit, integration" },
   { name: "TVE Core v3.0.0", scope: "Evidence registry, TER, viability, EbA, financial readiness, reviewed learning" },
-  { name: "Sector applications", scope: "Lanona, Fako, Tantsaha, Tsidika, Beauty, institutional" },
+  { name: "Sector applications", scope: "NdaY'Fako, NdaY'Tantsaha, NdaY'Tsidika, NdaY'Hety, NdaY'Radoko and NdaY'Lanona are sector applications; each keeps its domain operations" },
   { name: "Internal enterprise workspace", scope: "NdaY'Internal for governance workflows, reporting, approvals, partnerships and delivery coordination" },
   { name: "Consortium workspaces", scope: "Membership, shared projects, authorized reporting" },
   { name: "Actor digital spaces", scope: "Actor-controlled websites and content" },
@@ -26,6 +27,9 @@ export const layers = [
 
 export const capabilities = [
   { name: "Public territorial discovery", status: "implemented" },
+  { name: "Fokontany geofence, QR registry and offline cache", status: "implemented" },
+  { name: "Ben'Tanàna route and communal fee schema", status: "implemented" },
+  { name: "Federated TVE Core gateway", status: "implemented" },
   { name: "TVE Core v3.0.0", status: "planned" },
   { name: "Shared EbA workflow", status: "planned" },
   { name: "Consent and entitlement services", status: "planned" },

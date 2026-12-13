@@ -14,6 +14,54 @@ service cloud.firestore {
     function isAdmin() { return isStaff() && role() == 'admin'; }
     function canWrite() { return isStaff() && role() in ['admin', 'manager']; }
     function canFinance() { return isStaff() && role() in ['admin', 'manager', 'finance']; }
+    function isActiveOperator(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/operators/$(uid))
+        && get(/databases/$(database)/documents/operators/$(uid)).data.active == true
+        && get(/databases/$(database)/documents/operators/$(uid)).data.role in ['operator', 'operator_admin'];
+    }
+    function isOperatorAdmin(uid) {
+      return isActiveOperator(uid)
+        && get(/databases/$(database)/documents/operators/$(uid)).data.role == 'operator_admin';
+    }
+    function fokontanyAccess() {
+      return get(/databases/$(database)/documents/fokontanyAccess/$(request.auth.uid)).data;
+    }
+    function hasFokontanyAccess() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/fokontanyAccess/$(request.auth.uid))
+        && fokontanyAccess().active == true
+        && fokontanyAccess().role in ['territorial_admin', 'supervisor', 'registrar']
+        && fokontanyAccess().nodeIds is list;
+    }
+    function canAccessFokontanyNode(nodeId) {
+      return hasFokontanyAccess()
+        && (fokontanyAccess().role == 'territorial_admin'
+            || fokontanyAccess().nodeIds.hasAny([nodeId]));
+    }
+    function validFokontanyNode(nodeId) {
+      let d = request.resource.data;
+      return d.nodeId == nodeId
+        && d.communeCode is string && d.communeCode.size() > 0
+        && d.supervisorId is string && d.supervisorId.size() > 0
+        && d.geofencePolygon is list && d.geofencePolygon.size() >= 3
+        && d.activeHouseholdsCount is int && d.activeHouseholdsCount >= 0
+        && d.lastSyncedTimestamp is string;
+    }
+    function validHouseholdQrLink(householdId) {
+      let d = request.resource.data;
+      return d.fokontanyNodeId is string && d.communeCode is string
+        && d.updatedAt is string
+        && d.qrMetadata is map
+        && d.qrMetadata.householdId == householdId
+        && d.qrMetadata.fokontanyNodeId == d.fokontanyNodeId
+        && d.qrMetadata.communeCode == d.communeCode
+        && d.qrMetadata.qrIdentifier is string && d.qrMetadata.qrIdentifier.size() > 0
+        && d.qrMetadata.registeredAt is string && d.qrMetadata.updatedAt is string
+        && exists(/databases/$(database)/documents/fokontanyNodes/$(d.fokontanyNodeId))
+        && get(/databases/$(database)/documents/fokontanyNodes/$(d.fokontanyNodeId)).data.communeCode == d.communeCode;
+    }
     function validAllocation() {
       let d = request.resource.data;
       return d.quantity is number && d.quantity > 0
@@ -29,6 +77,62 @@ service cloud.firestore {
 
     match /staff/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Operator profiles are provisioned by an administrator. The operator
+    // may edit contact details only; role, active state and ownership stay
+    // under institutional control.
+    match /operators/{uid} {
+      allow read: if isActiveOperator(uid);
+      allow create, delete: if false;
+      allow update: if isOperatorAdmin(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name', 'contactEmail', 'contactPhone', 'officeAddress', 'updatedAt']);
+    }
+
+    // Fokontany credentials and territory assignments are provisioned by an
+    // administrator. Clients can read only their own access profile.
+    match /fokontanyAccess/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /fokontanyNodes/{nodeId} {
+      allow read: if canAccessFokontanyNode(nodeId);
+      allow create: if hasFokontanyAccess()
+        && fokontanyAccess().role == 'territorial_admin'
+        && validFokontanyNode(nodeId);
+      allow update: if canAccessFokontanyNode(nodeId)
+        && (fokontanyAccess().role == 'territorial_admin'
+            || (fokontanyAccess().role == 'supervisor'
+                && resource.data.supervisorId == request.auth.uid
+                && request.resource.data.supervisorId == request.auth.uid))
+        && validFokontanyNode(nodeId);
+      allow delete: if false;
+    }
+
+    match /households/{householdId} {
+      allow read: if canAccessFokontanyNode(resource.data.fokontanyNodeId);
+      allow create: if hasFokontanyAccess()
+        && fokontanyAccess().role in ['territorial_admin', 'supervisor', 'registrar']
+        && canAccessFokontanyNode(request.resource.data.fokontanyNodeId)
+        && validHouseholdQrLink(householdId)
+        && request.resource.data.keys().hasOnly(['qrMetadata', 'fokontanyNodeId', 'communeCode', 'updatedAt']);
+      allow update: if canAccessFokontanyNode(resource.data.fokontanyNodeId)
+        && request.resource.data.fokontanyNodeId == resource.data.fokontanyNodeId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qrMetadata', 'updatedAt'])
+        && validHouseholdQrLink(householdId);
+      allow delete: if false;
+    }
+
+    // Operator dashboards are constrained to records keyed to the signed-in
+    // and provisioned operator. Institutional collections remain read-only.
+    match /{kind}/{id} {
+      allow read: if request.auth != null
+        && isActiveOperator(request.auth.uid)
+        && kind in ['bookings', 'public-services', 'payments', 'trust-services', 'alerts', 'reviews']
+        && (resource.data.operatorId == request.auth.uid || resource.data.providerId == request.auth.uid);
       allow write: if false;
     }
 

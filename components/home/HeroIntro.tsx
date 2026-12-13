@@ -11,7 +11,7 @@ export default function HeroIntro() {
           and interoperable digital public infrastructure.
         </p>
         <p className="mt-4 text-base md:text-lg text-white/80 leading-relaxed">
-          <span className="font-semibold text-cyan-300">NdaY' roots Digital Public Infrastructure in the individual as a citizen.</span>{' '}
+          <span className="font-semibold text-cyan-300">NdaY&apos; roots Digital Public Infrastructure in the individual as a citizen.</span>{' '}
           From this foundation, it strengthens families, empowers communities, supports local
           governance and enables institutions to work together through shared digital capabilities.
         </p>
@@ -32,7 +32,7 @@ export default function HeroIntro() {
         </div>
         <p className="mt-4 text-sm text-white/60 italic">
           From the individual to the family, from the family to the community, from the community
-          to local governance, and from local governance to institutions — NdaY' connects the
+          to local governance, and from local governance to institutions — NdaY&apos; connects the
           foundations through interoperable Digital Public Infrastructure.
         </p>
       </div>

@@ -1,6 +1,11 @@
 import { initializeApp, getApps, FirebaseOptions, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import {
+  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+} from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig: FirebaseOptions = {
@@ -27,7 +32,18 @@ export const app = hasFirebaseEnv
     : initializeApp(firebaseConfig)
   : null;
 
-export const db = app ? getFirestore(app) : null;
+// Keep Firestore's IndexedDB cache enabled in browsers so reads and writes can
+// continue offline and synchronize when a rural node reconnects. Server
+// rendering uses the regular instance because IndexedDB is browser-only.
+export const db = app
+  ? typeof window === "undefined"
+    ? getFirestore(app)
+    : initializeFirestore(app, {
+        localCache: persistentLocalCache({
+          tabManager: persistentMultipleTabManager(),
+        }),
+      })
+  : null;
 export const auth = app ? getAuth(app) : null;
 export const storage = app ? getStorage(app) : null;
 export const isFirebaseConfigured = hasFirebaseEnv;

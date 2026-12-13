@@ -40,7 +40,7 @@ export default function Foundation() {
       {/* Introduction */}
       <div className="rounded-3xl border border-white/10 bg-white/5 p-10 backdrop-blur-xl">
         <p className="text-xl leading-9 text-white">
-          NdaY' is trying to build a Communal DPI Ecosystems.
+          NdaY&apos; is trying to build a Communal DPI Ecosystems.
         </p>
         <p className="mt-8 text-lg leading-9 text-white/75">
           It is a Digital Public Infrastructure Ecosystem that enables
@@ -49,7 +49,7 @@ export default function Foundation() {
           through interoperable digital ecosystems.
         </p>
         <p className="mt-8 text-lg leading-9 text-white/75">
-          Rather than digitising isolated services, NdaY' creates the digital
+          Rather than digitising isolated services, NdaY&apos; creates the digital
           foundations upon which communities can continuously innovate,
           collaborate and transform their territories.
         </p>
@@ -76,12 +76,12 @@ export default function Foundation() {
 
       {/* Closing Statement */}
       <div className="rounded-3xl border border-cyan-400/20 bg-linear-to-r from-cyan-500/10 via-blue-500/10 to-emerald-500/10 p-12">
-        <h3 className="text-3xl font-bold text-white">The NdaY' Approach</h3>
+        <h3 className="text-3xl font-bold text-white">The NdaY&apos; Approach</h3>
         <p className="mt-8 text-lg leading-9 text-white/80">
           Technology alone does not transform territories. Communities do.
         </p>
         <p className="mt-6 text-lg leading-9 text-white/80">
-          NdaY' provides the shared digital infrastructure, engineering
+          NdaY&apos; provides the shared digital infrastructure, engineering
           methodology and collaborative ecosystem that empower every
           Commune to become an engine of innovation, resilience and
           sustainable development.

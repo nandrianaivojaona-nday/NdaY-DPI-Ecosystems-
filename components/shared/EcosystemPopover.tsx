@@ -40,10 +40,13 @@ export default function EcosystemPopover({
             />
             <div className="p-4 space-y-3">
               <div className="flex items-center gap-3">
-                {/*
-                <img src={logo} alt={name} className="h-8 w-8 object-contain" />
+                <div
+                  role="img"
+                  aria-label={`${name} logo`}
+                  className="h-8 w-8 shrink-0 bg-contain bg-center bg-no-repeat"
+                  style={{ backgroundImage: `url('${logo}')` }}
+                />
                 <h4 className="text-lg font-bold text-white">{name}</h4>
-                */}
               </div>
               <p className="text-sm text-white/70 line-clamp-3">{shortDesc}</p>
               <a

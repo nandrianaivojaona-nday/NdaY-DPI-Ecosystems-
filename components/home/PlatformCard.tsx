@@ -1,186 +1,142 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import type { Dpi, DpiStatus } from "@/data/ecosystems";
+import { dpiStatusLabels, ecosystems } from "@/data/ecosystems";
 
-export type Status = "online" | "offline" | "coming" | "foundation";
-
-export type PlatformCardProps = {
-  name: string;
+type PlatformCardProps = Pick<
+  Dpi,
+  | "name"
+  | "icon"
+  | "image"
+  | "description"
+  | "url"
+  | "status"
+  | "modules"
+  | "beneficiaries"
+  | "interoperability"
+  | "maturity"
+  | "evolutionSteps"
+  | "isFoundation"
+  | "relatedIds"
+> & {
   label: string;
-  mission?: string; // now optional – fallback to description or label
-  description?: string;
+  detailHref: string;
   className?: string;
-  url?: string;
-  status?: Status;
-  image?: string;
-  // Enhanced fields
-  purpose?: string;
-  modules?: string[];
-  beneficiaries?: string;
-  interoperability?: string;
-  maturity?: string;
-  evolutionSteps?: string[];
-  isFoundation?: boolean;
 };
 
-const statusStyles: Record<Status, { label: string; color: string }> = {
-  online: { label: "Live", color: "bg-green-500/20 text-green-300 border-green-500/30" },
-  offline: { label: "Offline", color: "bg-gray-500/20 text-gray-300 border-gray-500/30" },
-  coming: { label: "Coming Soon", color: "bg-yellow-500/20 text-yellow-300 border-yellow-500/30" },
-  foundation: { label: "Foundation", color: "bg-purple-500/20 text-purple-300 border-purple-500/30" },
+const statusStyles: Record<DpiStatus, string> = {
+  online: "border-emerald-400/30 bg-emerald-500/15 text-emerald-200",
+  coming: "border-amber-400/30 bg-amber-500/15 text-amber-200",
+  offline: "border-rose-400/30 bg-rose-500/15 text-rose-200",
+  foundation: "border-cyan-400/30 bg-cyan-500/15 text-cyan-200",
+  planned: "border-amber-400/30 bg-amber-500/15 text-amber-200",
+  unspecified: "border-slate-300/20 bg-slate-400/10 text-slate-200",
 };
 
 export default function PlatformCard({
   name,
-  label,
-  mission,
-  description = "",
-  className = "",
-  url,
-  status = "coming",
+  icon,
   image,
-  purpose = "",
+  description,
+  url,
+  status,
   modules = [],
-  beneficiaries = "",
-  interoperability = "",
-  maturity = "",
+  beneficiaries,
+  interoperability,
+  maturity,
   evolutionSteps = [],
   isFoundation = false,
+  relatedIds = [],
+  label,
+  detailHref,
+  className = "",
 }: PlatformCardProps) {
-  const [isHovered, setIsHovered] = useState(false);
-  const [showEvolution, setShowEvolution] = useState(false);
-  const [evolutionIndex, setEvolutionIndex] = useState(0);
+  const hasDetails = Boolean(
+    modules.length || beneficiaries || interoperability || maturity || evolutionSteps.length || relatedIds.length || status === "unspecified",
+  );
+  const related = ecosystems.filter((dpi) => dpi.isListed !== false && relatedIds.includes(dpi.id));
 
-  // Fallback mission if not provided
-  const displayMission = mission || description || label;
-
-  const statusInfo = statusStyles[status] || statusStyles.coming;
-
-  useEffect(() => {
-    if (!isHovered || evolutionSteps.length === 0) {
-      setShowEvolution(false);
-      setEvolutionIndex(0);
-      return;
-    }
-    setShowEvolution(true);
-    const interval = setInterval(() => {
-      setEvolutionIndex((prev) => (prev + 1) % evolutionSteps.length);
-    }, 1500);
-    return () => clearInterval(interval);
-  }, [isHovered, evolutionSteps]);
-
-  const content = (
-    <div
-      className={`glass-card group relative h-full overflow-hidden rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 ${
-        isHovered ? "bg-white/15 shadow-2xl scale-[1.02]" : "hover:bg-white/10"
-      } ${isFoundation ? "border-purple-500/30 ring-1 ring-purple-500/20" : ""} ${className}`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+  return (
+    <article
+      className={`flex h-full flex-col rounded-2xl border bg-white/5 p-5 text-white backdrop-blur-sm transition hover:bg-white/10 ${
+        isFoundation ? "border-cyan-300/30 ring-1 ring-cyan-300/10" : "border-white/10"
+      } ${className}`}
     >
-      <div className="p-6 relative z-10">
-        {image && (
-          <div className="mb-4 h-32 w-32 overflow-hidden rounded-lg bg-white/5">
-            <img
-              src={image}
-              alt={name}
-              className="h-20 w-20 object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-          </div>
-        )}
-
-        <div className="flex items-start justify-between mb-2">
-          <h3 className="text-xl font-bold text-white">{name}</h3>
-          <span
-            className={`inline-block rounded-full border px-2 py-0.5 text-xs font-medium uppercase tracking-wider ${statusInfo.color}`}
-          >
-            {statusInfo.label}
+      <div className="flex items-start gap-4">
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={image} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-xl bg-white/5 object-contain p-1" />
+        ) : (
+          <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white/5 text-2xl">
+            {icon}
           </span>
-        </div>
-
-        <p className="text-sm font-medium text-white/60">{label}</p>
-        <p className="mt-2 text-sm text-white/80 leading-relaxed">{displayMission}</p>
-
-        <AnimatePresence>
-          {isHovered && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.2 }}
-              className="mt-4 space-y-2 text-xs text-white/70 border-t border-white/10 pt-3"
-            >
-              {purpose && <p><strong>Purpose:</strong> {purpose}</p>}
-              {modules.length > 0 && (
-                <div>
-                  <strong>Modules:</strong>
-                  <ul className="list-disc list-inside mt-1 ml-1 space-y-0.5">
-                    {modules.map((mod, i) => (
-                      <li key={i}>{mod}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {beneficiaries && <p><strong>Beneficiaries:</strong> {beneficiaries}</p>}
-              {interoperability && <p><strong>Interoperability:</strong> {interoperability}</p>}
-              {maturity && <p><strong>Maturity:</strong> {maturity}</p>}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {evolutionSteps.length > 0 && isHovered && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="mt-4 pt-3 border-t border-white/10"
-          >
-            <div className="text-xs font-medium text-white/40 uppercase tracking-wider mb-1">
-              Evolution Story
-            </div>
-            <div className="relative h-6 overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={evolutionIndex}
-                  initial={{ y: 10, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -10, opacity: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="text-sm text-white/90 flex items-center"
-                >
-                  <span className="inline-block w-2 h-2 rounded-full bg-white/30 mr-2" />
-                  {evolutionSteps[evolutionIndex]}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </motion.div>
         )}
-
-        {url && (
-          <div className="mt-4 pt-3 border-t border-white/10 text-right">
-            <span className="text-sm font-medium text-white/40 transition-colors group-hover:text-white/80">
-              Visit Platform →
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <h3 className="text-lg font-semibold text-white">
+              <Link href={detailHref} className="rounded-sm hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+                {name}
+              </Link>
+            </h3>
+            <span className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${statusStyles[status]}`}>
+              {dpiStatusLabels[status]}
             </span>
           </div>
-        )}
+          <p className="mt-1 text-xs font-medium text-cyan-200/80">{label}</p>
+        </div>
       </div>
 
-      {isFoundation && (
-        <div className="absolute top-3 right-3 bg-purple-500/30 text-purple-200 text-[10px] font-bold px-2 py-0.5 rounded-full border border-purple-400/30 backdrop-blur-sm">
-          Foundation
-        </div>
+      <p className="mt-4 text-sm leading-relaxed text-white/75">{description}</p>
+
+      {hasDetails && (
+        <details className="mt-4 border-t border-white/10 pt-3 text-sm text-white/70">
+          <summary className="cursor-pointer font-medium text-cyan-200 outline-offset-4">View source details</summary>
+          <div className="mt-3 space-y-3 text-xs leading-relaxed">
+            {modules.length > 0 && (
+              <div>
+                <strong className="text-white">Listed capabilities:</strong>
+                <ul className="mt-1 list-inside list-disc space-y-1">
+                  {modules.map((module) => <li key={module}>{module}</li>)}
+                </ul>
+              </div>
+            )}
+            {beneficiaries && <p><strong className="text-white">Beneficiaries:</strong> {beneficiaries}</p>}
+            {interoperability && <p><strong className="text-white">Documented relationship:</strong> {interoperability}</p>}
+            <div>
+              <strong className="text-white">Related DPIs named in the source:</strong>
+              {related.length ? (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {related.map((dpi) => (
+                    <Link key={dpi.id} href={dpi.learnMore} className="rounded-full border border-white/15 px-3 py-1 text-cyan-100 hover:bg-white/10">
+                      {dpi.name}
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-1">No specific related DPI is listed in the reviewed source data.</p>
+              )}
+            </div>
+            {maturity && <p><strong className="text-white">Maturity:</strong> {maturity}</p>}
+            {evolutionSteps.length > 0 && (
+              <p><strong className="text-white">Source-listed evolution steps:</strong> {evolutionSteps.join(" · ")}</p>
+            )}
+          </div>
+        </details>
       )}
-    </div>
+
+      <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
+        <Link href={detailHref} className="inline-flex min-h-10 items-center rounded-full bg-cyan-500/20 px-4 py-2 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-500/30">
+          View role &amp; connections
+        </Link>
+        {url ? (
+          <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-white/80 transition hover:bg-white/10">
+            Open listed site ↗
+          </a>
+        ) : (
+          <span aria-disabled="true" className="inline-flex min-h-10 items-center rounded-full border border-white/10 px-4 py-2 text-xs text-white/45">
+            No external URL listed
+          </span>
+        )}
+      </div>
+    </article>
   );
-
-  if (url) {
-    return (
-      <Link href={url} target="_blank" rel="noopener noreferrer" className="block h-full">
-        {content}
-      </Link>
-    );
-  }
-
-  return content;
 }

@@ -1,5 +1,5 @@
 import { doc, updateDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from '../lib/firebase'; // Ensure this matches your path!
+import { db } from '../lib/firebase';
 
 // 1. Explicitly define what data can be updated
 interface ProfileUpdate {
@@ -9,9 +9,10 @@ interface ProfileUpdate {
   officeAddress?: string;
 }
 
-// 2. Define the expected shape of your authenticated User object
+// This client check improves feedback; Firestore rules independently verify
+// the provisioned operator record and allowed field changes.
 interface AuthenticatedUser {
-  role: string;
+  role: 'operator_admin' | string;
   operatorId: string;
 }
 
@@ -25,12 +26,11 @@ export const updateOperatorProfile = async (
   if (!currentUser || currentUser.role !== 'operator_admin' || currentUser.operatorId !== operatorId) {
     throw new Error('Unauthorized');
   }
+  if (!db) throw new Error('Firebase Firestore is not configured.');
 
-  // Update Firestore record
   const operatorRef = doc(db, 'operators', operatorId);
   await updateDoc(operatorRef, {
     ...data,
     updatedAt: serverTimestamp(),
-    status: 'PENDING_SETUP'
   });
 };

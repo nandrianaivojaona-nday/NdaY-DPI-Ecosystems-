@@ -54,10 +54,11 @@ export function CarouselHero() {
           className="absolute inset-0 z-0"
         >
           <div className="absolute inset-0 bg-slate-900/70 z-10" />
-          <img
-            src={banners[currentIdx].image}
-            alt={banners[currentIdx].title}
-            className="w-full h-full object-cover scale-105"
+          <div
+            role="img"
+            aria-label={banners[currentIdx].title}
+            className="h-full w-full scale-105 bg-cover bg-center"
+            style={{ backgroundImage: `url('${banners[currentIdx].image}')` }}
           />
         </motion.div>
       </AnimatePresence>

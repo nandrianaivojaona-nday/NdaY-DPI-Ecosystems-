@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import EcosystemPopover from "@/components/shared/EcosystemPopover";
 import { Button } from "@/components/ui/Button";
@@ -127,7 +128,7 @@ const sectoralDPIs = [
 export default function Hero() {
   const [activeItem, setActiveItem] = useState<string | null>(null);
   const [hoveredFoundation, setHoveredFoundation] = useState<string | null>(null);
-  const [orbitRadius, setOrbitRadius] = useState(200);
+  const orbitRadius = 200;
 
 
   return (
@@ -163,9 +164,12 @@ export default function Hero() {
         className="relative z-10"
       >
         <div className="relative flex h-36 w-36 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 backdrop-blur-xl shadow-[0_0_80px_rgba(34,211,238,0.18)]">
-          <img
+          <Image
             src="/assets/logo/NdaY'Logo.png"
-            alt="NdaY Logo"
+            alt="NdaY logo"
+            width={80}
+            height={80}
+            priority
             className="h-20 w-20 object-contain"
           />
           <div className="absolute -inset-2 rounded-full border border-cyan-400/20 animate-pulse" />
@@ -238,7 +242,7 @@ export default function Hero() {
               >
                 <div className="foundational-item flex items-center justify-center gap-2 rounded-full border border-cyan-400/50 bg-cyan-500/10 px-3 py-1.5 sm:px-4 sm:py-1.5 text-sm font-medium text-white backdrop-blur-sm transition-all hover:bg-cyan-500/20 cursor-pointer">
                   <span className="text-base">🏛️</span>
-                  <span className="text-[clamp(0.7rem,1.2vw,0.9rem)]">NdaY'Ben'Tanàna</span>
+                  <span className="text-[clamp(0.7rem,1.2vw,0.9rem)]">NdaY&apos;Ben&apos;Tanàna</span>
                   <span className="text-[10px] text-cyan-300/50 ml-1 hidden sm:inline">(Governance)</span>
                 </div>
                 <EcosystemPopover
@@ -260,7 +264,7 @@ export default function Hero() {
               >
                 <div className="foundational-item flex items-center justify-center gap-2 rounded-full border border-orange-400/40 bg-orange-500/10 px-3 py-1.5 sm:px-4 sm:py-1.5 text-sm font-medium text-white backdrop-blur-sm transition-all hover:bg-orange-500/20 cursor-pointer">
                   <span className="text-base">🏘️</span>
-                  <span className="text-[clamp(0.7rem,1.2vw,0.9rem)]">NdaY'Fokontany</span>
+                  <span className="text-[clamp(0.7rem,1.2vw,0.9rem)]">NdaY&apos;Fokontany</span>
                   <span className="text-[10px] text-orange-300/50 ml-1 hidden sm:inline">(Community)</span>
                 </div>
                 <EcosystemPopover
@@ -282,7 +286,7 @@ export default function Hero() {
               >
                 <div className="foundational-item flex items-center justify-center gap-2 rounded-full border border-yellow-400/40 bg-yellow-500/10 px-3 py-1.5 sm:px-4 sm:py-1.5 text-sm font-medium text-white backdrop-blur-sm transition-all hover:bg-yellow-500/20 cursor-pointer">
                   <span className="text-base">🛡️</span>
-                  <span className="text-[clamp(0.7rem,1.2vw,0.9rem)]">NdaY'Fiiziana</span>
+                  <span className="text-[clamp(0.7rem,1.2vw,0.9rem)]">NdaY&apos;Fiiziana</span>
                   <span className="text-[10px] text-yellow-300/50 ml-1 hidden sm:inline">(Identity)</span>
                 </div>
                 <EcosystemPopover

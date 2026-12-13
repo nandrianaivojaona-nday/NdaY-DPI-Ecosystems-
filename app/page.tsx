@@ -1,9 +1,6 @@
-import Link from "next/link";
-
 import Hero from "@/components/home/Hero";
 import HeroIntro from "@/components/home/HeroIntro";
 import AboutNdaYEnterprise from "@/components/home/AboutNdaYEnterprise";
-import StrategicPillars from "@/components/home/StrategicPillars";
 import EnterpriseImpact from "@/components/home/EnterpriseImpact";
 import EcosystemOverview from "@/components/home/EcosystemOverview";
 import DPIARStack from "@/components/home/DPIARStack";
@@ -14,17 +11,6 @@ import Architecture92 from "@/components/home/Architecture92";
 import CapabilityRegister from "@/components/home/CapabilityRegister";
 import Chapter from "@/components/ui/Chapter";
 import FoundationalPrinciples from "@/components/home/FoundationalPrinciples";
-
-const navigationLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "#about-enterprise" },
-  { label: "Architecture", href: "#architecture-92" },
-  { label: "Architecture V9.2", href: "/architecture" },
-  { label: "Ecosystem", href: "/ecosystem" },
-  { label: "Reference", href: "/reference" },
-  { label: "Contact", href: "/contact" },
-  { label: "Partner / Sponsor", href: "/partners" },
-];
 
 export default function HomePage() {
   return (
@@ -129,13 +115,13 @@ export default function HomePage() {
       <Chapter
         id="core-platform"
         title="NdaY' Core Platform"
-        description="Identity, access, consent, entitlement, territory, transactions, audit, TVE Core v3.0.0, and a versioned API gateway."
+        description="The v9.2 architecture specifies shared services for identity, access, consent, entitlement, territory, transactions, audit and TVE Core. Implementation status is recorded in the capability register."
         align="center"
         cta={{ label: "Read Volume IV", href: "/reference/volume-iv" }}
       >
         <div className="glass-card rounded-xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm">
           <p className="text-sm text-white/70">
-            The foundational platform that powers all NdaY&apos; DPIs.
+            A shared platform layer in the v9.2 architecture. This page describes the target baseline; it does not connect or run those services.
           </p>
         </div>
       </Chapter>
@@ -166,13 +152,13 @@ export default function HomePage() {
       <Chapter
         id="resources"
         title="Resources"
-        description="Documentation · Standards · SDK · APIs · Research · Downloads · Publications"
+        description="Project reference materials and resources."
         align="center"
         cta={{ label: "Explore Resources", href: "/resources" }}
       >
         <div className="glass-card rounded-xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm">
           <p className="text-sm text-white/70">
-            Comprehensive resources for developers, researchers, and partners.
+            The public resource library is not yet available.
           </p>
         </div>
       </Chapter>

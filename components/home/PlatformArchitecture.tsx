@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import EcosystemPopover from "@/components/shared/EcosystemPopover";
 
@@ -100,32 +100,11 @@ const layers = [
 export default function PlatformArchitecture() {
   const [activeLayer, setActiveLayer] = useState<string | null>(null);
   const [activeSector, setActiveSector] = useState<string | null>(null);
-  const [layerWidths, setLayerWidths] = useState<Record<string, number>>({});
-  const textRefs = useRef<Record<string, HTMLSpanElement | null>>({});
-
-  // Measure text width to determine optimal padding
-  useEffect(() => {
-    const widths: Record<string, number> = {};
-    Object.keys(textRefs.current).forEach((key) => {
-      const el = textRefs.current[key];
-      if (el) {
-        // Get the width of the text content
-        const textWidth = el.scrollWidth;
-        // Base padding: 16px (px-4) + 6px max additional
-        const extraPadding = Math.min(textWidth * 0.04, 6);
-        widths[key] = 16 + extraPadding;
-      }
-    });
-    setLayerWidths(widths);
-  }, []);
-
   return (
     <div className="flex flex-col items-center gap-3 max-w-2xl mx-auto">
       {layers.map((layer, index) => {
         const isActive = activeLayer === layer.label;
         const isSectorContainer = layer.isSectorContainer;
-        const padding = layerWidths[layer.label] || 16;
-
         return (
           <motion.div
             key={layer.label}
@@ -137,21 +116,13 @@ export default function PlatformArchitecture() {
             onMouseEnter={() => setActiveLayer(layer.label)}
             onMouseLeave={() => setActiveLayer(null)}
           >
-            {/* Main layer card with dynamic padding */}
+            {/* Responsive layer card */}
             <div
-              className={`w-full rounded-2xl border ${layer.border} bg-linear-to-r ${layer.color} text-center backdrop-blur-sm transition-all hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] cursor-default`}
-              style={{
-                paddingLeft: `${padding}px`,
-                paddingRight: `${padding}px`,
-                paddingTop: "16px",
-                paddingBottom: "16px",
-              }}
+              className={`w-full rounded-2xl border ${layer.border} bg-linear-to-r ${layer.color} px-4 py-4 text-center backdrop-blur-sm transition-all hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] cursor-default`}
             >
               <h3 className="text-lg font-bold text-white">{layer.label}</h3>
               <p className="text-sm text-white/70">
-                <span ref={(el) => { textRefs.current[layer.label] = el; }}>
-                  {layer.subtitle}
-                </span>
+                {layer.subtitle}
               </p>
             </div>
 

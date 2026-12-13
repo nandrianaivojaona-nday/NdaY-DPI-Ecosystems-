@@ -24,7 +24,7 @@ export interface Enterprise {
       "This conviction led to the creation of NdaY' Enterprise and, over time, to the development of the NdaY' Digital Public Infrastructure Ecosystem—" +
       "an evolving ecosystem where trusted identity, community administration, territorial governance and sectoral Digital Public Infrastructures work together to strengthen people, communities and institutions.",
     vision:
-      "A World Where Connected People Enjoy a High Quality Standard of Living. " +
+      "A world where connected people enjoy a high quality standard of living. " +
       "We envision a future where every individual can participate confidently in an inclusive digital society supported by trusted Digital Public Infrastructure. " +
       "In this future, every person has access to trusted identity, every community is digitally empowered, every institution collaborates through interoperable ecosystems and every public investment contributes to shared digital capabilities that improve lives, strengthen governance and promote sustainable development. " +
       "Technology is not the destination. Human well-being, resilient communities and lasting public value are.",
